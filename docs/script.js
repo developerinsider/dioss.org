@@ -23,8 +23,9 @@
   document.addEventListener("DOMContentLoaded", function () {
     var button = document.querySelector(".theme");
     if (button) {
+      var icon = button.querySelector("use"), icons = icon.getAttribute("href").split("#")[0];
       var draw = function () {
-        button.querySelector("use").setAttribute("href", "images/icons.svg#" + themes[theme]);
+        icon.setAttribute("href", icons + "#" + themes[theme]);
         button.setAttribute("aria-label", "Colors: " + theme);
         button.title = "Colors: " + theme;
       };

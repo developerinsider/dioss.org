@@ -16,7 +16,7 @@ on:
 
 permissions:
   contents: write           # saves the finished page on the branch gh-pages
-  pages: write              # tells GitHub Pages to publish it
+  pages: write              # asks GitHub Pages to publish it, if it doesn't by itself
 
 concurrency:
   group: publish            # one at a time
@@ -43,21 +43,40 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/update-numbers.py "$RUNNER_TEMP/published.html"
 
+      # style.css becomes style.css?v=1a2b3c4d. Browsers keep these files for some
+      # minutes, and would show a changed page with the old look.
+      - name: Put the versions of the files into their addresses
+        run: |
+          for file in style.css script.js images/icons.svg; do
+            version=$(git hash-object "docs/$file" | cut -c1-8)
+            sed -i -E "s|($file)([\"#])|\1?v=$version\2|g" docs/index.html docs/404.html
+          done
+
       # GitHub switches a daily workflow off after 60 days without a push. This is
       # a push every day, and main stays free of it. A commit without a parent is
       # always the only one on its branch.
       - name: Save the finished page on the branch gh-pages
+        id: save
         run: |
           git add docs
           commit=$(git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit-tree "$(git write-tree --prefix=docs/)" -m "Publish the page of $(date -u +%F)")
           git push -q --force origin "$commit:refs/heads/gh-pages"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
 
-      - name: Publish it with GitHub Pages
+      # The push starts it. GitHub's documentation says that a push by an Action
+      # doesn't, so this asks for it if nothing has started.
+      - name: Make sure that GitHub Pages publishes it
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          COMMIT: ${{ steps.save.outputs.commit }}
+        run: |
+          sleep 20
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq .commit)
+          if [ "$latest" != "$COMMIT" ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
 
       - name: Fail if a number is missing, so that GitHub sends an email
         if: steps.numbers.outcome == 'failure'
