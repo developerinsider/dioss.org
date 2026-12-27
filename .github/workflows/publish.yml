@@ -1,0 +1,64 @@
+name: Publish the page
+
+# Puts the current stars and downloads into the page and publishes it on
+# https://dioss.org/. Runs every day, and with every change to the page.
+
+on:
+  schedule:
+    - cron: "47 12 * * *"   # daily, 12:47 UTC. GitHub often starts it hours later.
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "scripts/**"
+      - ".github/workflows/publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write           # saves the finished page on the branch gh-pages
+  pages: write              # tells GitHub Pages to publish it
+
+concurrency:
+  group: publish            # one at a time
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Get the page that was published last
+        run: |
+          # The very first time there is none, and the file stays empty.
+          git fetch -q --depth 1 origin gh-pages:published || true
+          git show published:index.html > "$RUNNER_TEMP/published.html" || true
+
+      - name: Put the current numbers into the page
+        id: numbers
+        continue-on-error: true   # the page is published with the last numbers then
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update-numbers.py "$RUNNER_TEMP/published.html"
+
+      # GitHub switches a daily workflow off after 60 days without a push. This is
+      # a push every day, and main stays free of it. A commit without a parent is
+      # always the only one on its branch.
+      - name: Save the finished page on the branch gh-pages
+        run: |
+          git add docs
+          commit=$(git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit-tree "$(git write-tree --prefix=docs/)" -m "Publish the page of $(date -u +%F)")
+          git push -q --force origin "$commit:refs/heads/gh-pages"
+
+      - name: Publish it with GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: Fail if a number is missing, so that GitHub sends an email
+        if: steps.numbers.outcome == 'failure'
+        run: exit 1

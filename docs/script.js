@@ -1,4 +1,4 @@
-/* The page works without this file. It adds the button for light and dark, and today's number of stars. */
+/* The page works without this file. It adds the button for light and dark. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -36,32 +36,5 @@
       draw();
       button.hidden = false;
     }
-
-    /* The numbers in the page are from the day it was written. GitHub gives the current
-       ones for all projects in one request, and a browser asks once a day. */
-    var links = Array.from(document.querySelectorAll("[data-repo]"));
-    if (!links.length) return;
-    function show(stars) {
-      links.forEach(function (link) {
-        var number = link.querySelector("b");
-        var current = stars[link.dataset.repo.toLowerCase()];
-        if (typeof current === "number") number.textContent = current.toLocaleString("en");
-        link.hidden = number.textContent === "0";
-      });
-    }
-    var saved = null;
-    try { saved = JSON.parse(read("stars")); } catch (error) { /* ask again */ }
-    if (saved && saved.stars && Date.now() - saved.time < 864e5) return show(saved.stars);
-    fetch("https://api.github.com/search/repositories?per_page=100&q=" + links.map(function (link) {
-      return "repo:" + link.dataset.repo;
-    }).join("+")).then(function (answer) {
-      if (!answer.ok) throw new Error(answer.status);
-      return answer.json();
-    }).then(function (found) {
-      var stars = {};
-      found.items.forEach(function (project) { stars[project.full_name.toLowerCase()] = project.stargazers_count; });
-      write("stars", JSON.stringify({ time: Date.now(), stars: stars }));
-      show(stars);
-    }).catch(function () { /* the numbers in the page stay */ });
   });
 })();
