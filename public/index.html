@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open source by Developer Insider</title>
+  <meta name="description" content="Free tools by Developer Insider for Home Assistant, iPhone and Mac developers, Windows and GitHub Actions, and small programs to learn C and C++.">
+  <link rel="canonical" href="https://dioss.org/">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Developer Insider Open Source">
+  <meta property="og:title" content="Open source by Developer Insider">
+  <meta property="og:description" content="Free tools for smart homes, Apple developers and everyday work.">
+  <meta property="og:url" content="https://dioss.org/">
+  <meta property="og:image" content="https://dioss.org/images/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to the projects</a>
+
+  <header class="top">
+    <div class="wrap top-main">
+      <a class="brand" href="/">
+        <img src="images/developer-insider.svg" width="184" height="26" alt="Developer Insider">
+        <span>Open Source</span>
+      </a>
+      <button class="theme" type="button" hidden><svg aria-hidden="true"><use href="images/icons.svg#brightness-auto"/></svg></button>
+      <a class="github" href="https://github.com/developerinsider"><svg aria-hidden="true"><use href="images/icons.svg#github"/></svg><span>GitHub</span></a>
+    </div>
+    <nav class="wrap top-nav" aria-label="Topics and support">
+      <a href="#smart-home">Smart home</a>
+      <a href="#apple">Apple developers</a>
+      <a href="#tools">Tools</a>
+      <a href="#learn">Learn to program</a>
+      <a class="sponsor" href="https://github.com/sponsors/vineetchoudhary"><svg aria-hidden="true"><use href="images/icons.svg#heart"/></svg>Sponsor on GitHub</a>
+      <a class="coffee" href="https://buymeacoffee.com/vineetchoudhary"><svg aria-hidden="true"><use href="images/icons.svg#coffee"/></svg>Buy me a coffee</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Open source by Developer Insider</h1>
+        <p class="lead">Free tools for smart homes, Apple developers and everyday work. Read the code, use it, and help to make it better.</p>
+        <p class="actions">
+          <a class="button yellow" href="#projects">See the projects</a>
+          <a class="button" href="https://developerinsider.co/">Tutorials and guides</a>
+        </p>
+      </div>
+      <img class="hero-symbol" src="images/symbol.svg" width="512" height="512" alt="">
+    </section>
+
+    <!-- Projects with their own documentation site -->
+    <section class="wrap features" id="projects" aria-label="Projects with their own documentation">
+      <article class="feature">
+        <div class="feature-text">
+          <h2><img src="images/tuya-local-key-icon.png" width="40" height="40" alt="">Tuya Local Key</h2>
+          <p>Get the local keys of your Tuya devices with a QR code login. No Tuya IoT developer account or cloud project is needed.</p>
+          <p class="kind">Home Assistant app, Docker and command line</p>
+          <p class="actions">
+            <a class="button solid" href="https://tuya-local-key.dioss.org/">Documentation</a>
+            <a class="stars" href="https://github.com/vineetchoudhary/tuya-local-key" data-repo="vineetchoudhary/tuya-local-key"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>133</b><span class="unseen"> stars on GitHub</span></a>
+          </p>
+        </div>
+        <img class="shot" src="images/tuya-local-key.webp" width="1120" height="560" alt="The app lists devices with their status, ID, local key and protocol.">
+      </article>
+      <article class="feature">
+        <div class="feature-text">
+          <h2><img src="images/beszel.svg" width="40" height="40" alt="">Beszel for Home Assistant</h2>
+          <p>Monitor Home Assistant and other machines with the server monitor Beszel, and bring the readings into your dashboards.</p>
+          <p class="kind">Home Assistant apps</p>
+          <p class="actions">
+            <a class="button solid" href="https://home-assistant-beszel.dioss.org/">Documentation</a>
+            <a class="stars" href="https://github.com/vineetchoudhary/home-assistant-beszel-agent" data-repo="vineetchoudhary/home-assistant-beszel-agent"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>56</b><span class="unseen"> stars on GitHub</span></a>
+          </p>
+        </div>
+        <img class="shot" src="images/home-assistant-beszel.webp" width="1120" height="560" alt="The Beszel dashboard shows the processor, memory and disk of a server.">
+      </article>
+    </section>
+
+    <!-- To add a project, copy one <li> and change the icon, the links, the texts and data-repo -->
+    <section class="wrap topic" id="smart-home">
+      <div class="topic-head">
+        <h2>Smart home</h2>
+        <p>More for Home Assistant and ESPHome.</p>
+      </div>
+      <ul class="projects">
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#lan-disconnect"/></svg>
+          <div>
+            <h3><a href="https://github.com/vineetchoudhary/lovelace-unavailable-entity-card">Unavailable Entity Card</a></h3>
+            <p>Shows everything in your home that Home Assistant can't reach right now.</p>
+            <p class="kind">Dashboard card <a class="stars" href="https://github.com/vineetchoudhary/lovelace-unavailable-entity-card" data-repo="vineetchoudhary/lovelace-unavailable-entity-card"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>13</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#cube-outline"/></svg>
+          <div>
+            <h3><a href="https://github.com/vineetchoudhary/lovelace-docker-card">Docker Card</a></h3>
+            <p>See and control your Docker containers in Home Assistant. With Portainer, the card fills itself.</p>
+            <p class="kind">Dashboard card <a class="stars" href="https://github.com/vineetchoudhary/lovelace-docker-card" data-repo="vineetchoudhary/lovelace-docker-card"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>12</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#clock-check-outline"/></svg>
+          <div>
+            <h3><a href="https://github.com/developerinsider/esphome-ntp-server">ESPHome NTP Server</a></h3>
+            <p>Turns an ESP8266 or ESP32 into the time server of your network.</p>
+            <p class="kind">ESPHome component <a class="stars" href="https://github.com/developerinsider/esphome-ntp-server" data-repo="developerinsider/esphome-ntp-server"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>3</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#router-network"/></svg>
+          <div>
+            <h3><a href="https://github.com/vineetchoudhary/ha-xpon-onu-stick">XPON ONU Stick</a></h3>
+            <p>Monitor the optical power, temperature and status of your GPON or EPON fiber stick.</p>
+            <p class="kind">Home Assistant integration <a class="stars" href="https://github.com/vineetchoudhary/ha-xpon-onu-stick" data-repo="vineetchoudhary/ha-xpon-onu-stick"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>2</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap topic" id="apple">
+      <div class="topic-head">
+        <h2>Apple developers</h2>
+        <p>For people who build apps for iPhone, iPad and Mac.</p>
+      </div>
+      <ul class="projects">
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#package-variant-closed"/></svg>
+          <div>
+            <h3><a href="https://getappbox.com/">AppBox</a></h3>
+            <p>Share iOS builds from your Mac. Upload an IPA to your Dropbox and send testers an install link.</p>
+            <p class="kind">Mac app <a class="stars" href="https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation" data-repo="getappbox/AppBox-iOSAppsWirelessInstallation"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>699</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#cellphone-lock"/></svg>
+          <div>
+            <h3><a href="https://github.com/developerinsider/isJailBroken">isJailBroken</a></h3>
+            <p>Find out with one line of Swift if your app runs on a jailbroken iPhone or iPad.</p>
+            <p class="kind">Swift package <a class="stars" href="https://github.com/developerinsider/isJailBroken" data-repo="developerinsider/isJailBroken"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>49</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#palette-outline"/></svg>
+          <div>
+            <h3><a href="https://github.com/developerinsider/XcodeTheme">Developer Insider Xcode Theme</a></h3>
+            <p>Our colors for the code editor in Xcode.</p>
+            <p class="kind">Xcode theme <a class="stars" href="https://github.com/developerinsider/XcodeTheme" data-repo="developerinsider/XcodeTheme"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>6</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap topic" id="tools">
+      <div class="topic-head">
+        <h2>Tools</h2>
+        <p>For Windows, Mac and GitHub.</p>
+      </div>
+      <ul class="projects">
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#console"/></svg>
+          <div>
+            <h3><a href="https://developerinsider.co/turbocpp/">Turbo C++</a></h3>
+            <p>Run the classic Borland Turbo C++ on today's Windows PCs and Macs.</p>
+            <p class="kind">Windows 7 to 11 and macOS <a class="stars" href="https://github.com/vineetchoudhary/TurboCPP" data-repo="vineetchoudhary/TurboCPP"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>83</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#email-fast-outline"/></svg>
+          <div>
+            <h3><a href="https://github.com/vineetchoudhary/mailgun-action">Mailgun Action</a></h3>
+            <p>Send emails from your GitHub workflows with Mailgun.</p>
+            <p class="kind">GitHub Action <a class="stars" href="https://github.com/vineetchoudhary/mailgun-action" data-repo="vineetchoudhary/mailgun-action"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>13</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap topic" id="learn">
+      <div class="topic-head">
+        <h2>Learn to program</h2>
+        <p>Small programs to read, run and change.</p>
+      </div>
+      <ul class="projects">
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#language-c"/></svg>
+          <div>
+            <h3><a href="https://github.com/developerinsider/C-Programming-Example">C examples</a></h3>
+            <p>74 small C programs for beginners, each one explained in simple words.</p>
+            <p class="kind">Code examples <a class="stars" href="https://github.com/developerinsider/C-Programming-Example" data-repo="developerinsider/C-Programming-Example"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>12</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#language-cpp"/></svg>
+          <div>
+            <h3><a href="https://github.com/developerinsider/CPP-Programming-Example">C++ examples</a></h3>
+            <p>83 small C++ programs for beginners, from Hello World to Tic Tac Toe.</p>
+            <p class="kind">Code examples <a class="stars" hidden href="https://github.com/developerinsider/CPP-Programming-Example" data-repo="developerinsider/CPP-Programming-Example"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>0</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+        <li>
+          <svg class="tile" aria-hidden="true"><use href="images/icons.svg#clipboard-text-outline"/></svg>
+          <div>
+            <h3><a href="https://github.com/developerinsider/InterviewAssignments">Interview Assignments</a></h3>
+            <p>Coding tasks from real job interviews, with solutions in Swift and Python.</p>
+            <p class="kind">Code examples <a class="stars" href="https://github.com/developerinsider/InterviewAssignments" data-repo="developerinsider/InterviewAssignments"><svg aria-hidden="true"><use href="images/icons.svg#star"/></svg><b>18</b><span class="unseen"> stars on GitHub</span></a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap">
+      <div class="closing">
+        <h2>Found a bug, or have an idea?</h2>
+        <p>Open the project on GitHub and tell us under Issues. Pull requests are welcome, and a star helps others to find it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap">
+      <p>Community projects by <a href="https://developerinsider.co/">Developer Insider</a>. They aren't made or supported by the companies whose products they work with.</p>
+      <p class="icons">
+        <a href="https://github.com/developerinsider"><svg aria-hidden="true"><use href="images/icons.svg#github"/></svg><span class="unseen">GitHub</span></a>
+        <a href="https://github.com/sponsors/vineetchoudhary"><svg aria-hidden="true"><use href="images/icons.svg#heart"/></svg><span class="unseen">Sponsor on GitHub</span></a>
+        <a href="https://buymeacoffee.com/vineetchoudhary"><svg aria-hidden="true"><use href="images/icons.svg#coffee"/></svg><span class="unseen">Buy me a coffee</span></a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

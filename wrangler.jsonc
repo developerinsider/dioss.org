@@ -1,0 +1,11 @@
+// Cloudflare reads this file with every push to main.
+// What the lines mean: https://developers.cloudflare.com/workers/static-assets/
+{
+  "name": "dioss-org",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "dioss.org", "custom_domain": true }]
+}
