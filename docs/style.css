@@ -125,7 +125,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--ye
   .top-main { gap: 1rem; }
   .brand { gap: .65rem; }
   .brand img { height: 1.35rem; }
-  .brand span { padding-left: .65rem; font-size: .92rem; }
+  .brand span { width: min-content; padding-left: .65rem; font-size: .8rem; line-height: 1.15; white-space: normal; }
   .github span, .top-nav a:not(.sponsor, .coffee) { display: none; }
   .top-nav { gap: .6rem; height: auto; padding-bottom: .9rem; }
   .top-nav :is(.sponsor, .coffee), .top-nav :is(.sponsor, .coffee):hover { flex: 1; margin-left: 0; padding: .5rem .4rem; }
@@ -141,9 +141,15 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--ye
   .closing { grid-template-columns: 1fr; margin-bottom: 3rem; }
   .bottom .wrap { flex-direction: column; align-items: flex-start; }
 }
-@media (max-width: 22.5rem) {
-  .brand span { display: none; }
+@media (max-width: 23.4rem) {
+  .top-main { gap: .7rem; }
+  .brand { gap: .5rem; }
+  .brand img { height: 1.2rem; }
+  .brand span { padding-left: .5rem; font-size: .75rem; }
   .top-nav :is(.sponsor, .coffee), .top-nav :is(.sponsor, .coffee):hover { gap: .3rem; font-size: .78rem; }
+}
+@media (max-width: 21rem) {
+  .brand span { display: none; }
 }
 
 /* 404.html */
