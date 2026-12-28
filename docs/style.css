@@ -66,7 +66,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--ye
 .button.solid { padding: .55rem 1.1rem; border-color: var(--text); background: var(--text); color: var(--back); }
 .button.solid:hover { opacity: .86; }
 
-/* the two projects with their own site */
+/* the projects with their own site */
 .features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-block: 4rem 3.5rem; }
 .feature { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: var(--soft); }
 .feature-text { padding: 2rem 2rem 1.8rem; }

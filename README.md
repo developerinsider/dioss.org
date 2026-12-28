@@ -28,7 +28,9 @@ Then open http://localhost:8000.
 2. Change the links, the texts and `data-repo`.
 3. Choose an icon from `docs/images/icons.svg`, or add another one from [Material Design Icons](https://pictogrammers.com/library/mdi/) there as a new `<symbol>`.
 
-A project with downloads has both numbers, like AppBox. All others only have the stars.
+A project with downloads has both numbers, like Turbo C++. All others only have the stars.
+
+A project with its own website gets a card at the top instead. Copy one `<article>` for it. The picture is 1120 × 560.
 
 ## Stars and downloads
 
